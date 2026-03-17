@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Premium Eid Wishes - BS Computer Science Evening</title>
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, sans-serif;
+    }
+
+    body{
+      background:linear-gradient(135deg,#09152b,#13305d,#050b16);
+      color:white;
+      min-height:100vh;
+      overflow-x:hidden;
+      position:relative;
+    }
+
+    .stars{
+      position:fixed;
+      top:0;
+      left:0;
+      width:100%;
+      height:100%;
+      z-index:0;
+      pointer-events:none;
+    }
+
+    .star{
+      position:absolute;
+      width:3px;
+      height:3px;
+      background:white;
+      border-radius:50%;
+      animation:twinkle 2.5s infinite ease-in-out;
+      box-shadow:0 0 8px rgba(255,255,255,0.9);
+    }
+
+    @keyframes twinkle{
+      0%,100%{opacity:0.2; transform:scale(1);}
+      50%{opacity:1; transform:scale(1.8);}
+    }
+
+    .moon{
+      position:fixed;
+      top:30px;
+      right:25px;
+      width:90px;
+      height:90px;
+      border-radius:50%;
+      background:#ffd86b;
+      box-shadow:0 0 30px rgba(255,216,107,0.5);
+      z-index:1;
+    }
+
+    .moon:after{
+      content:"";
+      position:absolute;
+      top:8px;
+      left:20px;
+      width:70px;
+      height:70px;
+      border-radius:50%;
+      background:#13305d;
+    }
+
+    .lantern{
+      position:fixed;
+      top:0;
+      width:58px;
+      height:106px;
+      border-radius:18px;
+      border:2px solid rgba(255,216,107,0.9);
+      background:linear-gradient(180deg, rgba(255,216,107,0.24), rgba(255,155,79,0.08));
+      box-shadow:0 0 22px rgba(255,216,107,0.2);
+      z-index:1;
+      pointer-events:none;
+      transform-origin:top center;
+    }
+
+    .lantern::before{
+      content:"";
+      position:absolute;
+      top:-70px;
+      left:50%;
+      transform:translateX(-50%);
+      width:2px;
+      height:70px;
+      background:rgba(255,255,255,0.45);
+    }
+
+    .lantern::after{
+      content:"";
+      position:absolute;
+      inset:12px;
+      border-radius:12px;
+      border:2px solid rgba(255,250,220,0.35);
+      background:radial-gradient(circle, rgba(255,242,181,0.44), rgba(255,177,71,0.10));
+    }
+
+    .lantern.left{ left:6%; animation:swayL 4s infinite ease-in-out; }
+    .lantern.right{ right:6%; animation:swayR 4.5s infinite ease-in-out; }
+
+    @keyframes swayL{
+      0%,100%{transform:rotate(4deg);}
+      50%{transform:rotate(-4deg);}
+    }
+
+    @keyframes swayR{
+      0%,100%{transform:rotate(-4deg);}
+      50%{transform:rotate(4deg);}
+    }
+
+    .btn,
+    .btn-label{
+      display:inline-block;
+      text-decoration:none;
+      border:none;
+      padding:14px 24px;
+      border-radius:999px;
+      font-size:1rem;
+      font-weight:bold;
+      cursor:pointer;
+      transition:0.3s;
+      background:linear-gradient(135deg,#ffd86b,#fff1b2);
+      color:#0f2b53;
+      box-shadow:0 10px 25px rgba(255,216,107,0.22);
+      text-align:center;
+    }
+
+    .btn:hover,
+    .btn-label:hover{
+      transform:scale(1.03);
+    }
+
+    .btn.alt{
+      background:rgba(255,255,255,0.10);
+      color:white;
+      border:1px solid rgba(255,255,255,0.14);
+      box-shadow:none;
+    }
+
+    .btn.green{
+      background:linear-gradient(135deg,#d7ffe9,#b8f2d2);
+      color:#12372f;
+    }
+
+    /* Safe first page switch */
+    #openSwitch{
+      display:none;
+    }
+
+    .intro{
+      position:fixed;
+      top:0;
+      left:0;
+      width:100%;
+      height:100%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:20px;
+      z-index:20;
+      background:rgba(0,0,0,0.3);
+    }
+
+    .intro-card{
+      width:100%;
+      max-width:720px;
+      text-align:center;
+      padding:35px 22px;
+      border-radius:28px;
+      background:rgba(255,255,255,0.08);
+      border:1px solid rgba(255,255,255,0.14);
+      box-shadow:0 15px 35px rgba(0,0,0,0.3);
+      backdrop-filter:blur(10px);
+    }
+
+    .intro-card .icon{
+      font-size:3rem;
+      margin-bottom:10px;
+    }
+
+    .intro-card h1{
+      font-size:clamp(2rem,7vw,4rem);
+      color:#ffd86b;
+      margin-bottom:12px;
+    }
+
+    .intro-card p{
+      color:#eef6ff;
+      font-size:1.05rem;
+      line-height:1.9;
+      margin-bottom:22px;
+    }
+
+    .app{
+      display:none;
+      position:relative;
+      z-index:5;
+      max-width:1200px;
+      margin:auto;
+      padding:90px 16px 40px;
+    }
+
+    #openSwitch:checked ~ .intro{
+      display:none;
+    }
+
+    #openSwitch:checked ~ .app{
+      display:block;
+    }
+
+    .hero{
+      text-align:center;
+      margin-bottom:25px;
+    }
+
+    .pill{
+      display:inline-block;
+      padding:8px 15px;
+      border-radius:999px;
+      background:rgba(255,255,255,0.08);
+      border:1px solid rgba(255,255,255,0.14);
+      color:#eef6ff;
+      margin-bottom:15px;
+      font-size:0.95rem;
+    }
+
+    .hero h1{
+      color:#ffd86b;
+      font-size:clamp(2.2rem,7vw,4.5rem);
+      margin-bottom:10px;
+    }
+
+    .hero p{
+      max-width:850px;
+      margin:auto;
+      color:#eef6ff;
+      line-height:1.9;
+      font-size:1.04rem;
+      min-height:60px;
+    }
+
+    .hero-actions{
+      margin-top:20px;
+      display:flex;
+      gap:12px;
+      justify-content:center;
+      flex-wrap:wrap;
+    }
+
+    .panel{
+      background:rgba(255,255,255,0.08);
+      border:1px solid rgba(255,255,255,0.14);
+      border-radius:26px;
+      padding:22px;
+      box-shadow:0 15px 35px rgba(0,0,0,0.25);
+      margin-top:22px;
+      backdrop-filter:blur(10px);
+    }
+
+    .quote{
+      text-align:center;
+      color:#fff8e4;
+      font-size:1.1rem;
+      line-height:1.9;
+      border:1px solid rgba(255,216,107,0.35);
+    }
+
+    .section-title{
+      text-align:center;
+      color:#ffd86b;
+      font-size:clamp(1.6rem,4vw,2.1rem);
+      margin-bottom:12px;
+    }
+
+    .section-sub{
+      text-align:center;
+      color:#eef6ff;
+      line-height:1.8;
+      margin-bottom:16px;
+    }
+
+    .stats{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+      gap:16px;
+    }
+
+    .stat-box{
+      background:rgba(255,255,255,0.06);
+      border:1px solid rgba(255,255,255,0.12);
+      border-radius:20px;
+      padding:18px;
+      text-align:center;
+    }
+
+    .stat-box h3{
+      color:#ffd86b;
+      margin-bottom:6px;
+    }
+
+    .stat-box p{
+      color:#eef6ff;
+      line-height:1.7;
+    }
+
+    .search-wrap{
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+      align-items:center;
+      justify-content:space-between;
+      margin-bottom:16px;
+    }
+
+    .search-wrap input{
+      flex:1;
+      min-width:240px;
+      padding:14px 16px;
+      border-radius:16px;
+      border:1px solid rgba(255,255,255,0.14);
+      background:rgba(255,255,255,0.08);
+      color:white;
+      outline:none;
+      font-size:1rem;
+    }
+
+    .search-wrap input::placeholder{
+      color:rgba(255,255,255,0.6);
+    }
+
+    .count-box{
+      background:rgba(255,255,255,0.08);
+      border:1px solid rgba(255,255,255,0.14);
+      border-radius:16px;
+      padding:12px 16px;
+      color:#eef6ff;
+    }
+
+    .split-wrap{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:20px;
+    }
+
+    .mini-panel{
+      background:rgba(255,255,255,0.05);
+      border:1px solid rgba(255,255,255,0.12);
+      border-radius:24px;
+      padding:18px;
+    }
+
+    .mini-head{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-bottom:14px;
+    }
+
+    .mini-title{
+      font-size:1.15rem;
+      font-weight:bold;
+    }
+
+    .girls-theme .mini-title{ color:#ffcae3; }
+    .boys-theme .mini-title{ color:#bfe3ff; }
+
+    .badge-count{
+      background:rgba(255,255,255,0.08);
+      border:1px solid rgba(255,255,255,0.12);
+      border-radius:999px;
+      padding:8px 12px;
+      font-size:0.9rem;
+    }
+
+    .student-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+      gap:14px;
+    }
+
+    .student-card{
+      background:rgba(255,255,255,0.07);
+      border:1px solid rgba(255,255,255,0.12);
+      border-radius:18px;
+      padding:16px 12px;
+      text-align:center;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    .student-card:hover{
+      transform:translateY(-4px);
+    }
+
+    .student-sr{
+      display:inline-block;
+      background:rgba(255,216,107,0.15);
+      color:#ffd86b;
+      padding:5px 10px;
+      border-radius:999px;
+      font-size:0.82rem;
+      margin-bottom:8px;
+      font-weight:bold;
+    }
+
+    .student-roll{
+      color:#eef6ff;
+      font-size:0.84rem;
+      margin-bottom:6px;
+    }
+
+    .student-icon{
+      font-size:1.6rem;
+      margin-bottom:6px;
+    }
+
+    .student-name{
+      font-weight:bold;
+      line-height:1.5;
+      min-height:46px;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+    }
+
+    .student-open{
+      margin-top:6px;
+      color:#eef6ff;
+      font-size:0.88rem;
+    }
+
+    .empty{
+      background:rgba(255,255,255,0.06);
+      border:1px solid rgba(255,255,255,0.12);
+      border-radius:16px;
+      text-align:center;
+      padding:16px;
+      color:#eef6ff;
+    }
+
+    .student-page{
+      display:none;
+      margin-top:8px;
+    }
+
+    .student-top{
+      display:flex;
+      justify-content:space-between;
+      gap:10px;
+      flex-wrap:wrap;
+      align-items:center;
+      margin-bottom:16px;
+    }
+
+    .student-badge{
+      background:rgba(255,255,255,0.08);
+      border:1px solid rgba(255,255,255,0.12);
+      border-radius:999px;
+      padding:8px 14px;
+      color:#eef6ff;
+      font-size:0.94rem;
+    }
+
+    .student-big{
+      background:rgba(255,255,255,0.08);
+      border:1px solid rgba(255,255,255,0.14);
+      border-radius:28px;
+      padding:24px 20px;
+      box-shadow:0 15px 35px rgba(0,0,0,0.25);
+    }
+
+    .greet{
+      text-align:center;
+      font-size:2.3rem;
+      margin-bottom:10px;
+    }
+
+    .student-header{
+      text-align:center;
+      margin-bottom:16px;
+    }
+
+    .student-header h2{
+      color:#ffd86b;
+      font-size:clamp(2rem,6vw,3.8rem);
+      margin-bottom:8px;
+    }
+
+    .student-meta{
+      color:#eef6ff;
+      line-height:1.8;
+    }
+
+    .student-message{
+      max-width:820px;
+      margin:auto;
+      color:#eef6ff;
+      line-height:2;
+      text-align:center;
+      font-size:1.03rem;
+    }
+
+    .student-message p{
+      margin-bottom:12px;
+    }
+
+    .student-quote{
+      max-width:820px;
+      margin:20px auto 0;
+      padding:18px 14px;
+      border-radius:22px;
+      text-align:center;
+      line-height:1.8;
+      color:#fff9e8;
+      background:linear-gradient(135deg, rgba(255,216,107,0.16), rgba(255,255,255,0.05));
+      border:1px solid rgba(255,216,107,0.35);
+    }
+
+    .student-actions{
+      margin-top:20px;
+      display:flex;
+      justify-content:center;
+      flex-wrap:wrap;
+      gap:12px;
+    }
+
+    .modal{
+      position:fixed;
+      top:0;
+      left:0;
+      width:100%;
+      height:100%;
+      display:none;
+      align-items:center;
+      justify-content:center;
+      padding:18px;
+      z-index:150;
+      background:rgba(0,0,0,0.55);
+    }
+
+    .modal-box{
+      width:min(92%,560px);
+      background:rgba(16,37,74,0.94);
+      border:1px solid rgba(255,255,255,0.14);
+      border-radius:24px;
+      padding:26px 20px;
+      text-align:center;
+      box-shadow:0 15px 35px rgba(0,0,0,0.3);
+    }
+
+    .modal-box h3{
+      color:#ffd86b;
+      margin-bottom:12px;
+      font-size:1.8rem;
+    }
+
+    .modal-box p{
+      color:#eef6ff;
+      line-height:1.9;
+      margin-bottom:18px;
+    }
+
+    .particle{
+      position:fixed;
+      top:-10vh;
+      z-index:200;
+      pointer-events:none;
+      animation:fall linear forwards;
+    }
+
+    @keyframes fall{
+      to{
+        transform:translateY(120vh) rotate(360deg);
+        opacity:0;
+      }
+    }
+
+    footer{
+      text-align:center;
+      margin-top:26px;
+      color:rgba(255,255,255,0.82);
+      font-size:0.95rem;
+    }
+
+    @media(max-width:900px){
+      .split-wrap{
+        grid-template-columns:1fr;
+      }
+    }
+
+    @media(max-width:600px){
+      .app{
+        padding-top:80px;
+      }
+
+      .panel, .student-big{
+        padding:18px;
+      }
+
+      .type-line{
+        min-height:90px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="stars" id="stars"></div>
+  <div class="moon"></div>
+  <div class="lantern left"></div>
+  <div class="lantern right"></div>
+
+  <input type="checkbox" id="openSwitch">
+
+  <div class="intro">
+    <div class="intro-card">
+      <div class="icon">🌙</div>
+      <h1>Premium Eid Wishes</h1>
+      <p>
+        A special Eid greeting page for BS Computer Science Evening.
+        It includes class wishes, separate girls and boys sections, and a personal Eid page for every student.
+      </p>
+
+      <!-- SAFEST BUTTON FOR ACODE -->
+      <label for="openSwitch" class="btn-label" onclick="startMainPage()">Open Eid Experience</label>
+    </div>
+  </div>
+
+  <div class="app">
+
+    <div id="homePage">
+      <div class="hero">
+        <div class="pill">Govt. Graduate College Sahiwal • BS Computer Science • Session 2025-2029 (Evening)</div>
+        <h1>Eid Mubarak, Dear Class ✨</h1>
+        <p class="type-line" id="typeLine"></p>
+
+        <div class="hero-actions">
+          <button class="btn" onclick="celebrateNow()">Celebrate 🎉</button>
+          <button class="btn alt" onclick="showDua()">Class Dua 🕌</button>
+          <button class="btn green" onclick="openRandomStudent()">Random Student 🌟</button>
+           <button class="btn alt" id="songBtn" onclick="toggleSong()">🎵 Play Song</button>
+        </div>
+      </div>
+
+      <div class="panel quote">
+        “May this Eid bring peace to every heart, happiness to every home,
+        and success to every student of BS Computer Science Evening.”
+      </div>
+
+      <div class="panel">
+        <h2 class="section-title">Class Overview</h2>
+        <div class="stats">
+          <div class="stat-box">
+            <h3>College</h3>
+            <p>Govt. Graduate College Sahiwal</p>
+          </div>
+          <div class="stat-box">
+            <h3>Program</h3>
+            <p>BS Computer Science</p>
+          </div>
+          <div class="stat-box">
+            <h3>Session</h3>
+            <p>2025-2029 (Evening)</p>
+          </div>
+          <div class="stat-box">
+            <h3>Total Students</h3>
+            <p id="totalCount">0</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2 class="section-title">Personal Eid Pages</h2>
+        <p class="section-sub">
+          Search by student name, roll number, or serial number. Tap any card to open a dedicated Eid page.
+        </p>
+
+        <div class="search-wrap">
+          <input type="text" id="searchInput" placeholder="Search by name / roll no / sr no..." onkeyup="filterStudents(this.value)">
+          <div class="count-box">Showing: <span id="showingCount">0</span></div>
+        </div>
+
+        <div class="split-wrap">
+          <div class="mini-panel girls-theme">
+            <div class="mini-head">
+              <div class="mini-title">Girls Section</div>
+              <div class="badge-count">Girls: <span id="girlsCount">0</span></div>
+            </div>
+            <div class="student-grid" id="girlsGrid"></div>
+          </div>
+
+          <div class="mini-panel boys-theme">
+            <div class="mini-head">
+              <div class="mini-title">Boys Section</div>
+              <div class="badge-count">Boys: <span id="boysCount">0</span></div>
+            </div>
+            <div class="student-grid" id="boysGrid"></div>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        Made specially for the students of BS Computer Science Evening with respect and warm Eid wishes.
+      </footer>
+    </div>
+
+    <div class="student-page" id="studentPage">
+      <div class="student-top">
+        <button class="btn alt" onclick="showHome()">← Back to Class Page</button>
+        <div class="student-badge" id="studentBadge">Personal Student Page</div>
+      </div>
+
+      <div class="student-big">
+        <div class="greet">✨</div>
+
+        <div class="student-header">
+          <h2 id="studentName">Student Name</h2>
+          <div class="student-meta" id="studentMeta"></div>
+        </div>
+
+        <div class="student-message" id="studentMessage"></div>
+
+        <div class="student-quote" id="studentQuote"></div>
+
+        <div class="student-actions">
+          <button class="btn alt" onclick="previousStudent()">⟵ Previous</button>
+          <button class="btn green" onclick="showHome()">Class Home</button>
+          <button class="btn alt" onclick="nextStudent()">Next ⟶</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="modal" id="duaModal">
+    <div class="modal-box">
+      <h3>Class Dua 🕌</h3>
+      <p>
+        May Allah bless every student of BS Computer Science Evening with happiness,
+        knowledge, peace, respect, good character, and success in every step of life.
+        May this Eid bring joy to all students and their families. Ameen.
+      </p>
+      <button class="btn" onclick="closeDua()">Close</button>
+    </div>
+  </div>
+
+  <script>
+    var students = [
+      { sr: 101, roll: 251201, name: "Samiullah", gender: "boy" },
+      { sr: 102, roll: 251202, name: "Uzma Bibi", gender: "girl" },
+      { sr: 103, roll: 251203, name: "Sami Afzal", gender: "boy" },
+      { sr: 104, roll: 251204, name: "Bisma Talib", gender: "girl" },
+      { sr: 105, roll: 251205, name: "Abdul Ahad", gender: "boy" },
+      { sr: 106, roll: 251206, name: "Muhammad Abdullah Tariq", gender: "boy" },
+      { sr: 107, roll: 251207, name: "Muhammad Hasan", gender: "boy" },
+      { sr: 108, roll: 251208, name: "Fatima Imran", gender: "girl" },
+      { sr: 109, roll: 251209, name: "Maryam Zafar", gender: "girl" },
+      { sr: 110, roll: 251210, name: "Muhammad Faizan", gender: "boy" },
+      { sr: 111, roll: 251211, name: "Muhammad Ibraheem Khan", gender: "boy" },
+      { sr: 112, roll: 251212, name: "Laiba Shaheen", gender: "girl" },
+      { sr: 113, roll: 251213, name: "Bushra Asif", gender: "girl" },
+      { sr: 114, roll: 251214, name: "Mariam Altaf", gender: "girl" },
+      { sr: 115, roll: 251215, name: "Hifza Atiq", gender: "girl" },
+      { sr: 116, roll: 251216, name: "Muhammad Arslan Sabir", gender: "boy" },
+      { sr: 117, roll: 251217, name: "Arisha Fatima", gender: "girl" },
+      { sr: 118, roll: 251218, name: "Muhammad Burhan", gender: "boy" },
+      { sr: 119, roll: 251219, name: "Dawood Ahmad", gender: "boy" },
+      { sr: 120, roll: 251220, name: "Zainab", gender: "girl" },
+      { sr: 121, roll: 251221, name: "Sitara Saman", gender: "girl" },
+      { sr: 122, roll: 251222, name: "Hadia Mustafa", gender: "girl" },
+      { sr: 123, roll: 251223, name: "Muhammad Yousaf", gender: "boy" },
+      { sr: 124, roll: 251224, name: "Areesha Arif", gender: "girl" },
+      { sr: 125, roll: 251225, name: "Zoeshan Ashraf", gender: "boy" },
+      { sr: 126, roll: 251226, name: "Barkat Rehman", gender: "boy" },
+      { sr: 127, roll: 251227, name: "Nazia Ameen", gender: "girl" },
+      { sr: 128, roll: 251228, name: "Jazib Manzoor", gender: "boy" },
+      { sr: 129, roll: 251229, name: "Ayesha Maheen", gender: "girl" },
+      { sr: 130, roll: 251230, name: "Momina Abbas", gender: "girl" },
+      { sr: 131, roll: 251231, name: "Muhammad Shah Jahan Asgher", gender: "boy" },
+      { sr: 132, roll: 251232, name: "Junaid Riaz", gender: "boy" },
+      { sr: 133, roll: 251233, name: "Jahanzaib Khan", gender: "boy" },
+      { sr: 134, roll: 251234, name: "Ali Shan", gender: "boy" },
+      { sr: 135, roll: 251235, name: "Ayosha Shahid", gender: "girl" },
+      { sr: 136, roll: 251236, name: "Muhammad Bilal Rasool", gender: "boy" },
+      { sr: 137, roll: 251237, name: "Eiman Ali", gender: "girl" },
+      { sr: 138, roll: 251238, name: "Ifra Eman", gender: "girl" },
+      { sr: 139, roll: 251239, name: "Manahil Fatima", gender: "girl" },
+            { sr: 140, roll: 251240, name: "Zainab Zaheer", gender: "girl" },
+      { sr: 141, roll: 251241, name: "Muhammad Faisal Ramzan", gender: "boy" },
+      { sr: 142, roll: 251242, name: "Hassan Ali", gender: "boy" },
+      { sr: 143, roll: 251243, name: "Muhammad Azeem Zafar", gender: "boy" },
+      { sr: 144, roll: 251244, name: "Abdullah", gender: "boy" },
+      { sr: 145, roll: 251245, name: "Abdul Latif", gender: "boy" },
+      { sr: 146, roll: 251246, name: "Hamayon Manzoor", gender: "boy" },
+      { sr: 147, roll: 251247, name: "Hifza Akram", gender: "girl" },
+      { sr: 148, roll: 251248, name: "Ameer Hamza Ashfaq", gender: "boy" },
+      { sr: 149, roll: 251249, name: "Muhammad Azam", gender: "boy" },
+      { sr: 150, roll: 251250, name: "Muhammad Haris", gender: "boy" },
+      { sr: 151, roll: 251251, name: "Naeem Ahmad", gender: "boy" },
+      { sr: 152, roll: 251252, name: "Mehak Sadiq", gender: "girl" },
+      { sr: 153, roll: 251253, name: "Sidra Shehzadi", gender: "girl" },
+      { sr: 154, roll: 251254, name: "Muqadas Sattar", gender: "girl" }
+    ];
+
+    var currentIndex = 0;
+
+    function createStars() {
+      var stars = document.getElementById("stars");
+      var i;
+      for (i = 0; i < 100; i++) {
+        var star = document.createElement("div");
+        star.className = "star";
+        star.style.left = Math.random() * 100 + "%";
+        star.style.top = Math.random() * 100 + "%";
+        star.style.animationDelay = Math.random() * 2 + "s";
+        star.style.animationDuration = (1 + Math.random() * 3) + "s";
+        stars.appendChild(star);
+      }
+    }
+
+    function startMainPage() {
+      renderSections("");
+      typeText();
+      createParticles(30);
+      startSongAuto();
+      setTimeout(function(){
+        window.scrollTo(0,0);
+      }, 50);
+    }
+
+    function createParticles(count) {
+      var icons = ["✨","⭐","🌙","🎉","💫"];
+      var i;
+      for (i = 0; i < count; i++) {
+        var p = document.createElement("div");
+        p.className = "particle";
+        p.textContent = icons[Math.floor(Math.random() * icons.length)];
+        p.style.left = Math.random() * 100 + "vw";
+        p.style.fontSize = (14 + Math.random() * 14) + "px";
+        p.style.animationDuration = (3 + Math.random() * 3) + "s";
+        document.body.appendChild(p);
+
+        setTimeout((function(el){
+          return function(){
+            if (el && el.parentNode) {
+              el.parentNode.removeChild(el);
+            }
+          };
+        })(p), 6000);
+      }
+    }
+        function typeText() {
+      var text = "To every student of BS Computer Science Evening, Eid Mubarak. May this beautiful occasion bring peace to your heart, blessings to your family, happiness to your home, and success to your future.";
+      var box = document.getElementById("typeLine");
+      var i = 0;
+      if (!box) return;
+      box.innerHTML = "";
+      var timer = setInterval(function(){
+        box.innerHTML += text.charAt(i);
+        i++;
+        if (i >= text.length) {
+          clearInterval(timer);
+        }
+      }, 20);
+    }
+
+    function celebrateNow() {
+      createParticles(45);
+    }
+
+    function showDua() {
+      document.getElementById("duaModal").style.display = "flex";
+    }
+
+    function closeDua() {
+      document.getElementById("duaModal").style.display = "none";
+    }
+
+    function showHome() {
+      document.getElementById("homePage").style.display = "block";
+      document.getElementById("studentPage").style.display = "none";
+      window.scrollTo(0,0);
+    }
+
+    function buildStudentCard(student) {
+      var index = -1;
+      var i;
+      for (i = 0; i < students.length; i++) {
+        if (students[i].roll === student.roll) {
+          index = i;
+          break;
+        }
+      }
+
+      var card = document.createElement("div");
+      card.className = "student-card";
+      card.innerHTML =
+        '<div class="student-sr">Sr #' + student.sr + '</div>' +
+        '<div class="student-roll">Roll: ' + student.roll + '</div>' +
+        '<div class="student-icon">' + (student.gender === "girl" ? "🌸" : "⭐") + '</div>' +
+        '<div class="student-name">' + student.name + '</div>' +
+        '<div class="student-open">Open personal Eid page</div>';
+
+      card.onclick = function() {
+        openStudent(index);
+      };
+
+      return card;
+    }
+
+    function renderSections(query) {
+      query = (query || "").toLowerCase();
+
+      var filtered = [];
+      var girls = [];
+      var boys = [];
+      var i;
+
+      for (i = 0; i < students.length; i++) {
+        var s = students[i];
+        if (
+          s.name.toLowerCase().indexOf(query) !== -1 ||
+          String(s.roll).indexOf(query) !== -1 ||
+          String(s.sr).indexOf(query) !== -1
+        ) {
+          filtered.push(s);
+        }
+      }
+
+      for (i = 0; i < filtered.length; i++) {
+        if (filtered[i].gender === "girl") {
+          girls.push(filtered[i]);
+        } else {
+          boys.push(filtered[i]);
+        }
+      }
+
+      var girlsGrid = document.getElementById("girlsGrid");
+      var boysGrid = document.getElementById("boysGrid");
+
+      girlsGrid.innerHTML = "";
+      boysGrid.innerHTML = "";
+
+      document.getElementById("totalCount").innerHTML = students.length;
+      document.getElementById("showingCount").innerHTML = filtered.length;
+      document.getElementById("girlsCount").innerHTML = girls.length;
+      document.getElementById("boysCount").innerHTML = boys.length;
+
+      if (girls.length === 0) {
+        girlsGrid.innerHTML = '<div class="empty">No girl student found.</div>';
+      } else {
+        for (i = 0; i < girls.length; i++) {
+          girlsGrid.appendChild(buildStudentCard(girls[i]));
+        }
+      }
+
+      if (boys.length === 0) {
+        boysGrid.innerHTML = '<div class="empty">No boy student found.</div>';
+      } else {
+        for (i = 0; i < boys.length; i++) {
+          boysGrid.appendChild(buildStudentCard(boys[i]));
+        }
+      }
+    }
+
+    function filterStudents(value) {
+      renderSections(value);
+    }
+        function buildMessage(student) {
+      return ''
+        + '<p><strong>Dear ' + student.name + ',</strong></p>'
+        + '<p>Eid Mubarak. May this beautiful occasion bring peace to your heart, happiness to your home, and blessings to your family.</p>'
+        + '<p>May your academic journey in BS Computer Science be filled with learning, growth, confidence, and success.</p>'
+        + '<p>May Allah bless you with good health, wisdom, respect, and bright opportunities in every step of life.</p>'
+        + '<p>Wishing you a joyful Eid and a wonderful future ahead.</p>';
+    }
+
+    function openStudent(index) {
+      currentIndex = index;
+      var student = students[index];
+
+      document.getElementById("homePage").style.display = "none";
+      document.getElementById("studentPage").style.display = "block";
+
+      document.getElementById("studentBadge").innerHTML =
+        'Sr #' + student.sr + ' • Roll ' + student.roll + ' • ' + (student.gender === "girl" ? "Girls Section" : "Boys Section");
+
+      document.getElementById("studentName").innerHTML = student.name;
+      document.getElementById("studentMeta").innerHTML = 'Govt. Graduate College Sahiwal • BS Computer Science • Session 2025-2029 (Evening)';
+      document.getElementById("studentMessage").innerHTML = buildMessage(student);
+      document.getElementById("studentQuote").innerHTML =
+        '"' + student.name + ', may this Eid fill your life with joy, peace, blessings, and success."';
+
+      window.scrollTo(0,0);
+    }
+
+    function previousStudent() {
+      currentIndex = currentIndex - 1;
+      if (currentIndex < 0) {
+        currentIndex = students.length - 1;
+      }
+      openStudent(currentIndex);
+    }
+
+    function nextStudent() {
+      currentIndex = currentIndex + 1;
+      if (currentIndex >= students.length) {
+        currentIndex = 0;
+      }
+      openStudent(currentIndex);
+    }
+
+    function openRandomStudent() {
+      var randomIndex = Math.floor(Math.random() * students.length);
+      createParticles(18);
+      openStudent(randomIndex);
+    }
+
+    window.onload = function() {
+      createStars();
+      renderSections("");
+    };
+ var songStartedOnce = false;
+
+function startSongAuto() {
+  if (songStartedOnce) return;
+
+  var song = document.getElementById("bgSong");
+  var btn = document.getElementById("songBtn");
+  if (!song) return;
+
+  song.play().then(function () {
+    songStartedOnce = true;
+    if (btn) btn.innerHTML = "⏸ Stop Song";
+  }).catch(function () {
+    // Autoplay may be blocked; user can press play button
+    if (btn) btn.innerHTML = "🎵 Play Song";
+  });
+}
+
+function toggleSong() {
+  var song = document.getElementById("bgSong");
+  var btn = document.getElementById("songBtn");
+  if (!song) return;
+
+  if (song.paused) {
+    song.play();
+    if (btn) btn.innerHTML = "⏸ Stop Song";
+  } else {
+    song.pause();
+    if (btn) btn.innerHTML = "🎵 Play Song";
+  }
+}
+  </script>
+  
+</body>
+<audio id="bgSong" src="eid-song.mp3" preload="auto" loop></audio>
+</html>
